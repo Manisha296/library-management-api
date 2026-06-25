@@ -1,83 +1,62 @@
-# Library Management System API
+# Library Management API
 
-## Overview
-
-A RESTful API built using Laravel and MySQL for managing books, categories, users, and borrowing operations.
+A RESTful API built using Laravel for managing books, categories, users, and book borrowing operations.
 
 ## Features
 
-- User Registration & Login using Laravel Sanctum
-- Book Management
+- User Registration
+- User Login (Laravel Sanctum)
 - Category Management
-- Borrow Book System
-- User Dashboard
-- API Resources
-- Form Request Validation
+- Book Management
+- User Management
+- Borrow Books
+- Dashboard Statistics
 - Service Repository Pattern
-- Eloquent Relationships
-- Pagination
 
 ## Tech Stack
 
 - PHP
 - Laravel
 - MySQL
-- Laravel Sanctum
+- Sanctum Authentication
+- Postman
 
-## Project Structure
+## Installation
 
-- Controllers
-- Services
-- Repositories
-- Models
-- Resources
-- Form Requests
+```bash
+git clone https://github.com/Manisha296/library-management-api.git
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
 
 ## API Endpoints
 
 ### Authentication
 
-POST /api/register
-
-POST /api/login
+- POST /api/register
+- POST /api/login
 
 ### Books
 
-GET /api/books
+- GET /api/booksget
+- GET /api/bookswithcategory
+- POST /api/books
 
-POST /api/books
+### Users
 
-### Categories
-
-GET /api/categories
-
-POST /api/categories
+- POST /api/newuser
+- GET /api/showalluser
+- GET /api/showbyuserid/{id}
+- PUT /api/updateuser/{id}
+- DELETE /api/destroyuser/{id}
 
 ### Borrow
 
-POST /api/borrow-book
-
-GET /api/borrowed-books
-
-### Dashboard
-
-GET /api/dashboard/{id}
-
-## Installation
-
-```bash
-git clone <repository-url>
-
-composer install
-
-cp .env.example .env
-
-php artisan key:generate
-
-php artisan migrate
-
-php artisan serve
-```
+- POST /api/borrow
+- GET /api/borrowedbooks
 
 ## Author
 
